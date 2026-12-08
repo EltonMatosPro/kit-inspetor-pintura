@@ -1,0 +1,11 @@
+{
+  "name": "kit-inspetor-pintura",
+  "version": "1.0.0",
+  "description": "Calculadoras de inspeção de pintura industrial: EPU, EPS, mistura, rendimento, consumo e liberação ambiental.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "Elton Matos",
+  "license": "MIT"
+}

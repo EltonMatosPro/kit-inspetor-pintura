@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit do Inspetor de Pintura</title>
+  <meta name="description" content="Calculadoras de inspeção de pintura industrial: liberação ambiental, EPU, EPS, mistura, rendimento e consumo.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">Kit do Inspetor de Pintura</div>
+    <p>Contas do dia a dia da inspeção de pintura industrial. Os resultados mudam enquanto você digita.</p>
+  </header>
+
+  <main class="grade">
+
+    <section class="cartao largo" aria-labelledby="t-amb">
+      <h2 id="t-amb">Liberação ambiental</h2>
+      <p class="sub">Ponto de orvalho e os critérios para liberar a aplicação.</p>
+      <form data-calc="ambiental" class="campos">
+        <label>Temperatura do ar (°C)<input name="tar" type="number" step="0.1" value="25" inputmode="decimal"></label>
+        <label>Umidade relativa (%)<input name="ur" type="number" step="0.1" value="60" inputmode="decimal"></label>
+        <label>Temperatura da superfície (°C)<input name="ts" type="number" step="0.1" value="22" inputmode="decimal"></label>
+      </form>
+      <details class="criterios">
+        <summary>Critérios (ajuste pela especificação do cliente ou pelo boletim da tinta)</summary>
+        <form data-calc="ambiental" class="campos">
+          <label>Margem sobre o orvalho (°C)<input name="margemOrvalho" type="number" step="0.5" value="3"></label>
+          <label>Umidade máxima (%)<input name="umidadeMaxima" type="number" step="1" value="85"></label>
+          <label>Ar mínimo (°C)<input name="temperaturaArMinima" type="number" step="1" value="5"></label>
+          <label>Superfície máxima (°C)<input name="temperaturaSuperficieMaxima" type="number" step="1" value="52"></label>
+        </form>
+      </details>
+      <div class="saida" id="out-ambiental" aria-live="polite"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-epu">
+      <h2 id="t-epu">Espessura úmida a aplicar</h2>
+      <p class="sub">EPU = EPS × (100 + %dil) / SV</p>
+      <form data-calc="epu" class="campos">
+        <label>EPS desejada (µm)<input name="eps" type="number" step="1" value="100"></label>
+        <label>Sólidos por volume (%)<input name="sv" type="number" step="0.1" value="60"></label>
+        <label>Diluição (%)<input name="dil" type="number" step="0.5" value="10"></label>
+      </form>
+      <div class="saida" id="out-epu" aria-live="polite"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-eps">
+      <h2 id="t-eps">Espessura seca resultante</h2>
+      <p class="sub">EPS = EPU × SV / (100 + %dil)</p>
+      <form data-calc="eps" class="campos">
+        <label>EPU medida (µm)<input name="epu" type="number" step="1" value="180"></label>
+        <label>Sólidos por volume (%)<input name="sv" type="number" step="0.1" value="60"></label>
+        <label>Diluição (%)<input name="dil" type="number" step="0.5" value="10"></label>
+      </form>
+      <div class="saida" id="out-eps" aria-live="polite"></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-mis">
+      <h2 id="t-mis">Mistura bicomponente</h2>
+      <p class="sub">Partes em volume, com diluente sobre A + B.</p>
+      <form data-calc="mistura" class="campos">
+        <label>Partes de A<input name="a" type="number" step="0.1" value="4"></label>
+        <label>Partes de B<input name="b" type="number" step="0.1" value="1"></label>
+        <label>Volume de tinta (L)<input name="vol" type="number" step="0.1" value="5"></label>
+        <label>Diluição (%)<input name="dil" type="number" step="0.5" value="10"></label>
+      </form>
+      <div class="saida" id="out-mistura" aria-live="polite"></div>
+    </section>
+
+    <section class="cartao largo" aria-labelledby="t-con">
+      <h2 id="t-con">Rendimento, consumo e custo</h2>
+      <p class="sub">RT = SVcorr × 10 / EPS · RP = RT × (1 − perda) · litros = área / RP</p>
+      <form data-calc="consumo" class="campos">
+        <label>EPS (µm)<input name="eps" type="number" step="1" value="100"></label>
+        <label>Sólidos por volume (%)<input name="sv" type="number" step="0.1" value="60"></label>
+        <label>Diluição (%)<input name="dil" type="number" step="0.5" value="10"></label>
+        <label>Método de aplicação
+          <select name="metodo">
+            <option value="pincel">Pincel</option>
+            <option value="rolo">Rolo</option>
+            <option value="pistola-convencional">Pistola convencional</option>
+            <option value="pistola-airless" selected>Pistola airless</option>
+          </select>
+        </label>
+        <label>Perda (%)<input name="perda" type="number" step="1" value="20"></label>
+        <label>Área (m²)<input name="area" type="number" step="0.1" value="120"></label>
+        <label>Embalagem (L)
+          <select name="emb">
+            <option value="0.9">0,9 L (quarto)</option>
+            <option value="3.6" selected>3,6 L (galão)</option>
+            <option value="18">18 L (balde)</option>
+            <option value="200">200 L (tambor)</option>
+          </select>
+        </label>
+        <label>Preço (R$/L, opcional)<input name="preco" type="number" step="0.01" placeholder="—"></label>
+      </form>
+      <div class="saida" id="out-consumo" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    Ferramenta de apoio. Os valores do boletim técnico da tinta e da especificação do cliente prevalecem sobre qualquer cálculo daqui.
+    · <a href="https://github.com/EltonMatosPro/kit-inspetor-pintura">código-fonte</a>
+  </footer>
+</body>
+</html>
